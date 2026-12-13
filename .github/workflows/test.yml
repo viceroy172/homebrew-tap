@@ -23,6 +23,13 @@ jobs:
           brew update
           mkdir -p "$(brew --repository)/Library/Taps/viceroy172"
           ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/viceroy172/homebrew-tap"
+      - name: what a plain install says before the tap is trusted
+        continue-on-error: true
+        run: brew install --cask viceroy172/tap/plateshift
+      - name: trust the tap
+        run: |
+          brew uninstall --cask plateshift 2>/dev/null || true
+          brew trust viceroy172/tap
       - name: style and audit
         run: |
           # both, so one run shows every finding
